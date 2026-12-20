@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>Barber shop · Appointment prototype</title>
+  <link rel="icon" href="assets/pole.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="2"/>
+      <path d="M7.5 3v4m9-4v4M3 10h18M8 14h.2m3.8 0h.2m3.8 0h.2M8 17.5h.2m3.8 0h.2"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="#home" class="brand">
+        <img src="assets/pole.svg" width="25" height="50" alt="">
+        <span><span data-name></span><small data-suffix></small></span>
+      </a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#services">Services</a>
+        <a href="#shop">Our shop</a>
+        <a href="#visit">Hours &amp; location</a>
+      </nav>
+      <button type="button" class="button book" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#calendar"/></svg>
+        <span>Book<span class="long-label"> appointment</span></span>
+      </button>
+      <button type="button" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+      </button>
+    </div>
+  </header>
+  <noscript>This starter needs JavaScript to display the shop schedule, services, and demo form. No requests can be sent.</noscript>
+  <main id="main">
+    <section class="hero" aria-label="Shop introduction" aria-roledescription="carousel">
+      <div id="photos">
+        <img src="assets/haircut.jpg" fetchpriority="high" alt="A barber refining a fade with clippers">
+        <img hidden src="assets/shop.jpg" alt="Leather barber chairs in a sunlit shop">
+        <img hidden src="assets/tools.jpg" alt="A pair of shears, comb, and shaving brush on a wooden counter">
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <h1></h1>
+          <p id="intro"></p>
+          <div class="actions">
+            <button type="button" class="button light book" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#calendar"/></svg>Book appointment
+            </button>
+            <a href="#services">View services<svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="gallery">
+          <div class="count" aria-hidden="true"><span id="current"></span><span class="track"></span><span id="total"></span></div>
+          <span id="photo-description" class="sr-only" aria-live="polite"></span>
+          <button class="circle" type="button" id="previous" aria-label="Previous photo">
+            <svg class="back" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <button class="circle" type="button" id="next" aria-label="Next photo">
+            <svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="services" class="wrap section" aria-labelledby="services-title">
+      <div class="heading">
+        <h2 id="services-title">Our services</h2>
+        <button type="button" id="expand" aria-expanded="false" aria-controls="cards">
+          <span>View all services</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </button>
+      </div>
+      <div id="cards"></div>
+      <template id="card">
+        <button class="service" type="button" aria-haspopup="dialog">
+          <img width="82" height="82" alt="">
+          <span class="price"></span>
+          <span class="service-name"></span>
+          <span class="duration"><svg aria-hidden="true"><use href="#clock"/></svg><span></span></span>
+          <span class="circle"><svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </button>
+      </template>
+    </section>
+    <section id="shop" aria-labelledby="shop-title">
+      <div class="wrap shop-inner section">
+        <img src="assets/shop.jpg" alt="Inside the shop, with wood cabinets, vintage chairs and checkerboard floors" loading="lazy">
+        <div>
+          <h2 id="shop-title">Our shop</h2>
+          <p id="about"></p>
+          <button type="button" class="button light book" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="#calendar"/></svg>Book appointment
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="visit" class="wrap section" aria-labelledby="visit-title">
+      <div>
+        <h2 id="visit-title">Hours &amp; location</h2>
+        <address></address>
+        <p class="muted">Sample address and hours for this prototype.</p>
+      </div>
+      <dl id="hours"></dl>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span id="shop-name"></span>
+      <p>Booking prototype only. No requests are sent or stored.</p>
+      <a href="#home">Back to top <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog id="booking" aria-labelledby="dialog-title" aria-describedby="notice">
+    <button class="circle" id="close" type="button" aria-label="Close and clear form">
+      <svg aria-hidden="true"><use href="#cross"/></svg>
+    </button>
+    <h2 id="dialog-title" tabindex="-1" autofocus>Request an appointment</h2>
+    <p id="notice"><strong>Prototype only.</strong> Use fictional details. This form won’t send or store requests until a backend is configured.</p>
+    <form method="dialog" autocomplete="off">
+      <label>Service
+        <select id="service" required></select>
+      </label>
+      <div class="pair">
+        <label>Preferred date<input id="date" type="date" aria-describedby="schedule-hint" required></label>
+        <label>Preferred time<select id="time" aria-describedby="schedule-hint" disabled required></select></label>
+      </div>
+      <p id="schedule-hint" role="status"></p>
+      <label>Name<input type="text" id="customer" placeholder="Sample Guest" maxlength="80" pattern=".*\S.*" title="Enter a fictional name" required></label>
+      <label>Email<input type="email" id="email" placeholder="guest@example.com" maxlength="254" required></label>
+      <button class="button" type="submit">Preview request</button>
+    </form>
+    <div id="preview" hidden>
+      <p><strong>Nothing was sent or saved.</strong> No appointment has been booked.</p>
+      <dl></dl>
+      <div class="actions">
+        <button type="button" id="edit">Edit details</button>
+        <button type="button" id="done" class="button">Done</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
